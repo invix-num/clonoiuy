@@ -1,0 +1,64 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Создать объявление</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mainPurple: '#6D28D9',
+                        mainBlue: '#2563EB',
+                        accentRed: '#EF4444'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-mainPurple via-mainBlue to-indigo-700 flex flex-col items-center py-12">
+
+<div class="max-w-3xl w-full px-4">
+
+    <!-- Заголовок формы -->
+    <div class="w-full py-8 mb-8 bg-gradient-to-r from-mainPurple to-mainBlue rounded-3xl text-center shadow-lg">
+        <h1 class="text-3xl font-bold text-white drop-shadow-lg">Создать объявление</h1>
+    </div>
+
+    <!-- Форма -->
+    <form method="post" enctype="multipart/form-data" class="bg-white/20 backdrop-blur-md p-8 rounded-3xl shadow-xl space-y-6">
+        {% csrf_token %}
+
+        <!-- Поля формы -->
+        <div class="space-y-4">
+            {{ form.as_p }}
+        </div>
+
+        <!-- Кнопка Сохранить -->
+        <button type="submit"
+            class="w-full bg-gradient-to-r from-mainPurple to-mainBlue text-white font-semibold px-6 py-3 rounded-full
+                   shadow-[0_6px_15px_rgba(239,68,68,0.3)] hover:opacity-90 hover:-translate-y-1 transition transform">
+            Сохранить
+        </button>
+    </form>
+
+    <!-- Кнопка Назад -->
+    <div class="mt-4">
+        <a href="{% url 'product_list' %}"
+           class="inline-block w-full text-center bg-gradient-to-r from-mainPurple to-mainBlue text-white font-semibold px-6 py-3 rounded-full
+                  shadow-[0_6px_15px_rgba(239,68,68,0.3)] hover:opacity-90 hover:-translate-y-1 transition transform">
+            Назад
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,82 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Все категории</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Кастомные цвета -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mainPurple: '#6D28D9',
+                        mainBlue: '#2563EB',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="min-h-screen flex flex-col items-center py-12 bg-gradient-to-br from-mainPurple via-mainBlue to-indigo-700">
+
+    <!-- Контейнер -->
+    <div class="max-w-7xl w-full bg-white/10 backdrop-blur-md shadow-2xl rounded-3xl p-10">
+        <h1 class="text-4xl font-bold text-center mb-12 text-white drop-shadow-lg">
+            Все категории
+        </h1>
+
+        {% if categories %}
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+            {% for i in categories %}
+            <!-- Карточка категории -->
+            <div class="bg-white rounded-3xl shadow-xl hover:shadow-2xl transition transform hover:-translate-y-2 overflow-hidden">
+
+                <!-- Фото категории с рамкой и padding -->
+                <div class="p-2.5">
+                    {% if i.image %}
+                        <img src="{{ i.image.url }}" alt="{{ i.category_name }}"
+                             class="w-full h-48 object-cover rounded-2xl border-4 border-mainPurple hover:scale-105 transition duration-500">
+                    {% else %}
+                        <div class="w-full h-48 bg-gradient-to-r from-mainPurple to-mainBlue flex items-center justify-center text-white rounded-2xl border-4 border-mainPurple">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                      d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+                            </svg>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <!-- Контент карточки -->
+                <div class="flex flex-col justify-between flex-grow p-6 text-center">
+                    <h2 class="text-xl font-semibold text-mainPurple mb-2">{{ i.category_name }}</h2>
+                    <!-- Здесь можно добавить описание категории, если есть -->
+                    <p class="text-gray-500 text-sm mb-4">Описание категории...</p>
+
+                    <!-- Кнопка -->
+                    <a href="#"
+                       class="inline-block w-full text-center text-white bg-gradient-to-r from-mainPurple to-mainBlue px-6 py-2 rounded-full shadow hover:opacity-90 transition">
+                        Смотреть
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-center text-gray-200 text-lg mt-6">Категорий пока нет 😔</p>
+        {% endif %}
+    </div>
+
+    <!-- Футер -->
+    <footer class="mt-12 text-sm text-gray-200">
+        © {{ now|date:"Y" }} Мой магазин. Все права защищены.
+    </footer>
+
+</body>
+</html>
